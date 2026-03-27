@@ -15,7 +15,8 @@ Button {
     icon.source: 'icons/bluetooth.svg'
     icon.width: width
     icon.height: height
-    icon.color: Bluetooth.defaultAdapter.state === BluetoothAdapterState.Enabled
+    icon.color: Bluetooth.defaultAdapter &&
+                Bluetooth.defaultAdapter.state === BluetoothAdapterState.Enabled
                 ? 'blue' : 'red'
 
     onClicked: {

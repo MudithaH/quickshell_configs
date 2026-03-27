@@ -10,5 +10,7 @@ PanelWindow {
 
     ClockWidget {anchors.centerIn: parent}
 
-    BluetoothWidget {anchors.right: parent.right}
+    BluetoothWidget {id: bluetooth; anchors.right: parent.right}
+
+    WifiWidget {anchors.right: bluetooth.left}
 }
