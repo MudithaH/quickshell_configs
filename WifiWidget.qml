@@ -1,49 +1,46 @@
-import Quickshell
-import QtQuick
 import QtQuick.Controls
+import QtQuick
+import Quickshell
 import Quickshell.Io
 
 Button {
-    property string state
-    property bool toggling: false
+    id: wifi_button
 
     width: parent.height
-    height: parent.height
-    padding: 0
-    topPadding: 1
-    bottomPadding: 3
-
     flat: true
     icon.source: 'icons/wifi.svg'
-    icon.width: width
-    icon.height: height
-    icon.color: state === 'enabled'? 'green': 'red'
+    icon.height: parent.height
+    icon.width: parent.height
+    padding: 0
+    bottomPadding: 4
 
     onClicked: {
-        toggling = true
-        wifiCheck.running = true
+        wifi_window.visible = !wifi_window.visible
+        wifi_command.running = true
     }
+    PopupWindow {
+        id: wifi_window
 
-    Process {
-        id: wifiToggle
-        command: ['nmcli', 'radio', 'wifi', '']
-        running: false
-
-        onExited: wifiCheck.running = true
-    }
-    Process {
-        id: wifiCheck
-        command: ['nmcli', 'radio', 'wifi']
-        running: true
-        stdout: StdioCollector {
-            onStreamFinished: state = text.trim()
+        property string output
+        Text {
+            text: wifi_window.output
         }
-        onExited: {
-            if (toggling) {
-                toggling = false
-                wifiToggle.command[3] = state === 'enabled'? 'off': 'on'
-                wifiToggle.running = true
-            }
+
+        anchor {
+            item: wifi_button
+            edges: Edges.Right | Edges.Bottom
+            gravity: Edges.Bottom | Edges.Left
+        }
+        implicitHeight: 200
+        implicitWidth: 200
+    }
+    
+    Process {
+        id: wifi_command
+        command: ['nmcli', 'device', 'wifi']
+        stdout: StdioCollector {
+            onStreamFinished: {wifi_window.output = text.trim()
+            console.log(wifi_window.output) }
         }
     }
 }

@@ -7,6 +7,7 @@ PanelWindow {
         right: true
     }
     implicitHeight: 20
+    color: '#71135475'
 
     ClockWidget {anchors.centerIn: parent}
 
@@ -15,5 +16,6 @@ PanelWindow {
     BluetoothWidget {id: bluetooth; anchors.right: battery.left}
 
     WifiWidget {anchors.right: bluetooth.left}
-
+    
+    Workspaces {anchors.left: parent.left}
 }
