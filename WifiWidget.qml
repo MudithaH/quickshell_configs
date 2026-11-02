@@ -1,7 +1,6 @@
 import QtQuick.Controls
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import Quickshell.Networking 
 
 Button {
@@ -19,7 +18,7 @@ Button {
 
     PopupWindow {
         id: wifi_window
-        color: '#8664be1b'
+        color: '#9f8ed0d3'
         implicitWidth: 200
 
         property string output: Networking.devices.values[0].networks.values[0].name
