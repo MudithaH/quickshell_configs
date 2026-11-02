@@ -17,5 +17,7 @@ PanelWindow {
 
     WifiWidget {anchors.right: bluetooth.left}
     
-    Workspaces {anchors.left: parent.left}
+    Workspaces {id: workspaces; anchors.left: parent.left}
+
+    SoundWidget {anchors.left: workspaces.right}
 }
