@@ -40,7 +40,7 @@ Button {
                     text: txt
                     
                     onClicked: {
-                        modelData.connect()
+                        modelData.connected ? modelData.disconnect() : modelData.connect()
                     }
                 }
             }
